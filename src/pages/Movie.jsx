@@ -25,7 +25,7 @@ const Movie = () => {
   };
 
   const formatCurrency = (number) => {
-    return number.toLocaleString("en-US", {
+    return Number(number || 0).toLocaleString("en-US", {
       style: "currency",
       currency: "USD",
     });
@@ -34,7 +34,7 @@ const Movie = () => {
   useEffect(() => {
     const movieUrl = `${moviesURL}${id}?${apiKey}`;
     getMovie(movieUrl);
-  }, []);
+  }, [id]);
 
   return (
     <div className="movie-page">
