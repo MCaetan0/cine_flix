@@ -5,7 +5,7 @@ import MovieCard from "../components/MovieCard";
 import "./MoviesGrid.css";
 
 const searchURL = import.meta.env.VITE_SEARCH;
-const apiKey = import.meta.env.VITE_API_KEY;
+const apiKey = String(import.meta.env.VITE_API_KEY || "").replace(/^api_key=/, "");
 
 const Search = () => {
   const [searchParams] = useSearchParams();
@@ -20,7 +20,7 @@ const Search = () => {
   };
 
   useEffect(() => {
-    const searchWithQueryUrl = `${searchURL}?${apiKey}&query=${encodeURIComponent(query)}`;
+    const searchWithQueryUrl = `${searchURL}?api_key=${apiKey}&query=${encodeURIComponent(query)}`;
     getSearchedMovies(searchWithQueryUrl);
   }, [query]);
 

@@ -12,7 +12,7 @@ import MovieCard from "../components/MovieCard";
 import "./Movie.css";
 
 const moviesURL = import.meta.env.VITE_API;
-const apiKey = import.meta.env.VITE_API_KEY;
+const apiKey = String(import.meta.env.VITE_API_KEY || "").replace(/^api_key=/, "");
 
 const Movie = () => {
   const { id } = useParams();
@@ -32,7 +32,7 @@ const Movie = () => {
   };
 
   useEffect(() => {
-    const movieUrl = `${moviesURL}${id}?${apiKey}`;
+    const movieUrl = `${moviesURL}${id}?api_key=${apiKey}`;
     getMovie(movieUrl);
   }, [id]);
 

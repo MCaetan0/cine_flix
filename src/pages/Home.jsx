@@ -4,7 +4,7 @@ import MovieCard from "../components/MovieCard";
 import "./MoviesGrid.css";
 
 const moviesURL = import.meta.env.VITE_API;
-const apiKey = import.meta.env.VITE_API_KEY;
+const apiKey = String(import.meta.env.VITE_API_KEY || "").replace(/^api_key=/, "");
 
 const Home = () => {
   const [topMovies, setTopMovies] = useState([]);
@@ -16,7 +16,7 @@ const Home = () => {
   };
 
   useEffect(() => {
-    const topRatedUrl = `${moviesURL}top_rated?${apiKey}`;
+    const topRatedUrl = `${moviesURL}top_rated?api_key=${apiKey}`;
     getTopRatedMovies(topRatedUrl);
   }, []);
 
